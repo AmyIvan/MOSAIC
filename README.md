@@ -4,11 +4,11 @@
 **Authors:** Yuming Ai, Shuai Fan, Hua Xu, Fang Kong  
 **Paper link:** ACL Anthology: Coming soon
 
-This repository contains the GitHub-side release materials for the **MOSAIC** dataset accompanying an **EMNLP 2026 Findings** paper. The GitHub repository is intended for documentation, utility scripts, and release templates. The full dataset artifacts are hosted on **Hugging Face Datasets** as `AmyIvan/mosaic-acl2026`.
+This repository contains the GitHub-side release materials for the **MOSAIC** dataset accompanying a **Findings of EMNLP 2026** paper. The GitHub repository provides documentation, utility scripts, and release tooling. The public dataset release is hosted on **Hugging Face Datasets** as `AmyIvan/mosaic-emnlp2026`.
 
 ## Abstract
 
-Real-world lectures follow a predefined topic inventory (e.g., a syllabus), but instructors often reorder, paraphrase, or skip items, creating mismatches between the outline and the spoken content. Lectures also contain non-topical utterances (openings, transitions and wrap-ups) that should not be assigned to any topic, yet existing corpora rarely model both challenges. We present **MOSAIC** (**M**ultimodal **O**pen-course **S**egmentation and **A**lignment corpus **I**n **C**hinese), a large-scale Chinese MOOC corpus for *topic-guided segmentation and alignment* under predefined inventories, with explicit *non-topical* labels and matched slide resources. MOSAIC includes **MOSAIC-G** (human-annotated gold benchmark with utterance-level topic alignment and matched slide decks) and **MOSAIC-S** (automatically labeled silver data), collectively covering 179 courses and 14,942 videos. To scale annotation, we propose **DORA** (**D**ual-stage **O**utline **R**efinement and **A**lignment), a two-stage pipeline that refines noisy inventories and then performs joint segmentation and topic assignment. Experiments show that silver supervision substantially improves the performance of local models and that incorporating slides consistently benefits knowledge-point extraction, a lecture-comprehension proxy.
+Real-world lectures follow a predefined topic inventory (e.g., a syllabus), but instructors often reorder, paraphrase, or skip items, creating mismatches between the outline and the spoken content. Lectures also contain non-topical utterances (openings, transitions and wrap-ups) that should not be assigned to any topic, yet existing corpora rarely model both challenges. We present **MOSAIC** (**M**ultimodal **O**pen-course **S**egmentation and **A**lignment corpus **I**n **C**hinese), a large-scale Chinese MOOC corpus for *topic-guided segmentation and alignment* under predefined inventories, with explicit *non-topical* labels and matched slide resources. MOSAIC includes **MOSAIC-G** (human-annotated gold benchmark with utterance-level topic alignment and video-level links to matched slide resources) and **MOSAIC-S** (automatically labeled silver data), collectively covering 179 courses and 14,942 videos. To scale annotation, we propose **DORA** (**D**ual-stage **O**utline **R**efinement and **A**lignment), a two-stage pipeline that refines noisy inventories and then performs joint segmentation and topic assignment. Experiments show that silver supervision substantially improves the performance of local models and that incorporating slide text consistently benefits knowledge-point extraction, a lecture-comprehension proxy.
 
 
 ## Overview
@@ -16,9 +16,9 @@ Real-world lectures follow a predefined topic inventory (e.g., a syllabus), but 
 MOSAIC is a course-centric multimodal dataset built from online course content. The primary data file is `mosaic.jsonl`, which stores course-level metadata together with nested video-level annotations. Two auxiliary resources complement the main file:
 
 - `graph_p_results/`: course-level knowledge graph JSON files keyed by the `kg` field in `mosaic.jsonl`
-- `output_dir/`: reference slide PDFs associated with video-level `ref.doc` URLs
+- `all.csv`: metadata mapping video-level slide-resource URLs to internal source filenames
 
-The `all.csv` file maps `ref.doc` URLs to the corresponding PDF filenames in `output_dir/`.
+The public release records video-level links to matched slide resources. It does **not** redistribute original videos, full slide decks, slide-page images, or slide OCR text. No manual utterance-to-slide-page annotations are included or claimed. See [DATA_RIGHTS.md](DATA_RIGHTS.md) for the component-specific release scope.
 
 ## Dataset Description
 
@@ -27,7 +27,7 @@ The `all.csv` file maps `ref.doc` URLs to the corresponding PDF filenames in `ou
 This dataset is designed for research on:
 
 - multimodal educational data understanding
-- video-to-document grounding
+- video-level slide-resource linking
 - course knowledge graph construction and retrieval
 - subtitle and caption quality analysis
 - document-aware summarization and downstream LLM applications
@@ -36,8 +36,7 @@ This dataset is designed for research on:
 
 - `mosaic.jsonl`: main structured dataset
 - `graph_p_results/*.json`: auxiliary knowledge graphs
-- `all.csv`: slide URL to PDF filename mapping
-- `output_dir/*.pdf`: reference slide PDFs
+- `all.csv`: slide-resource URL to internal source-filename mapping; the source files are not redistributed
 
 ### Scale
 
@@ -46,16 +45,15 @@ This dataset is designed for research on:
 | Courses in `mosaic.jsonl` | 179 |
 | Videos nested in `mosaic.jsonl` | 14,942 |
 | Knowledge graph JSON files | 167 |
-| PDF slide files | 10,566 |
-| `all.csv` mapping rows | 10,566 |
-| Raw dataset size | ~12.17 GB (11.34 GiB) |
+| Videos with matched slide resources | 10,385 |
+| Unique matched slide-resource URLs used | 7,976 |
 
 ### Notes
 
 - There is currently **no predefined train/dev/test split** in the released files.
 - `mosaic.jsonl` is the main entry point for loading the dataset.
 - `graph_p_results` is course-level auxiliary data. All non-empty `kg` values in `mosaic.jsonl` map to an existing graph JSON file.
-- `all.csv` is a URL-to-filename mapping table for slide references. The main file stores slide references as URLs in `ref.doc`, not as local PDF filenames.
+- `all.csv` is a URL-to-source-filename metadata table for slide references. The main file stores video-level resource URLs in `ref.doc`; the corresponding source files are not part of the public release.
 
 ## Data Structure
 
@@ -65,6 +63,7 @@ This dataset is designed for research on:
 .
 ├── README.md
 ├── LICENSE
+├── DATA_RIGHTS.md
 ├── .gitignore
 ├── scripts/
 │   ├── download.py
@@ -80,6 +79,8 @@ This dataset is designed for research on:
 ```text
 .
 ├── README.md
+├── LICENSE
+├── DATA_RIGHTS.md
 └── data/
     ├── mosaic.jsonl
     ├── all.csv
@@ -87,12 +88,6 @@ This dataset is designed for research on:
     │   ├── BIT-1001604004.json
     │   ├── BIT-1001605004.json
     │   └── ...
-    └── pdfs/
-        ├── shard_00/
-        │   ├── <pdf files>
-        │   └── ...
-        ├── shard_01/
-        └── ...
 ```
 
 ## Data Format
@@ -154,7 +149,7 @@ Used by both `subtitle` and `caption`.
 | Field | Type | Description |
 | --- | --- | --- |
 | `cate` | `string` | Reference category. Observed values include `silver`, `gold`, `copper`, and `no ref to match`. |
-| `doc` | `list[string]` | Zero or more reference document URLs. These URLs are mapped to local PDF filenames via `all.csv`. |
+| `doc` | `list[string]` | Zero or more video-level reference document URLs. These URLs map to source-filename metadata via `all.csv`; they are not utterance-to-page labels. |
 
 #### Example lookup flow
 
@@ -162,7 +157,7 @@ For a given video item:
 
 1. Read `ref.doc`
 2. Look up each URL in `all.csv` using the `doc_url` column
-3. Resolve the mapped filename inside `output_dir/` locally, or inside `data/pdfs/shard_xx/` in the Hugging Face dataset repository
+3. Treat the result as video-level source-resource metadata. Access to the linked source resource remains subject to the source platform's terms and applicable permissions.
 
 ### 2. `graph_p_results/*.json`
 
@@ -209,12 +204,12 @@ Observed node objects include the following fields:
 
 ### 3. `all.csv`
 
-The CSV file maps reference document URLs to PDF filenames.
+The CSV file maps reference document URLs to internal source filenames. The corresponding source files are not redistributed in the public release.
 
 | Column | Type | Description |
 | --- | --- | --- |
 | `doc_url` | `string` | Reference slide URL found in `mosaic.jsonl -> contents[*].courses[*].ref.doc`. |
-| `filename` | `string` | PDF filename stored in `output_dir/`. |
+| `filename` | `string` | Internal source filename retained for metadata consistency; no corresponding file is included publicly. |
 
 ## Statistics
 
@@ -223,24 +218,21 @@ The CSV file maps reference document URLs to PDF filenames.
 | Courses | 179 |
 | Videos | 14,942 |
 | Graph JSON files | 167 |
-| PDF files | 10,566 |
-| Slide mapping rows | 10,566 |
+| Videos with matched slide resources | 10,385 |
 | Unique `ref.doc` URLs used by the main file | 7,976 |
-| Raw source size | ~12.17 GB (11.34 GiB) |
 | `mosaic.jsonl` size | ~353 MB |
 | `graph_p_results/` size | ~104 MB |
 | `all.csv` size | ~1.94 MB |
-| `output_dir/` size | ~11.69 GB |
 
 ## Download and Usage
 
-### Option 1: Download the full dataset with `huggingface_hub`
+### Option 1: Download the public release with `huggingface_hub`
 
 ```python
 from huggingface_hub import snapshot_download
 
 local_path = snapshot_download(
-    repo_id="AmyIvan/mosaic-acl2026",
+    repo_id="AmyIvan/mosaic-emnlp2026",
     repo_type="dataset",
     local_dir="mosaic_data",
 )
@@ -256,7 +248,7 @@ from datasets import load_dataset
 dataset = load_dataset(
     "json",
     data_files={
-        "train": "hf://datasets/AmyIvan/mosaic-acl2026/data/mosaic.jsonl"
+        "train": "hf://datasets/AmyIvan/mosaic-emnlp2026/data/mosaic.jsonl"
     },
 )
 
@@ -266,7 +258,7 @@ print(dataset["train"][0].keys())
 ### Utility scripts
 
 ```bash
-python scripts/download.py --repo-id AmyIvan/mosaic-acl2026 --local-dir ./downloads/mosaic
+python scripts/download.py --repo-id AmyIvan/mosaic-emnlp2026 --local-dir ./downloads/mosaic
 python scripts/load_dataset.py --root .
 python scripts/stats.py --root .
 ```
@@ -277,13 +269,11 @@ python scripts/stats.py --root .
 @inproceedings{ai-etal-2026-mosaic,
   title = {MOSAIC: A Large-Scale Multimodal Open-Course Segmentation and Alignment Corpus in Chinese},
   author = {Ai, Yuming and Fan, Shuai and Xu, Hua and Kong, Fang},
-  booktitle = {Proceedings of the 64th Annual Meeting of the Association for Computational Linguistics},
+  booktitle = {Findings of the Association for Computational Linguistics: EMNLP 2026},
   year = {2026}
 }
 ```
 
 ## License
 
-This repository is released under **CC BY-NC-SA 4.0**. See `LICENSE` for the full license notice.
-
-The GitHub repository is intended for code, documentation, and release tooling. The full data payload should be published through Hugging Face Datasets following the structure described above.
+The CC BY-NC-SA 4.0 notice in `LICENSE` applies only to original MOSAIC materials for which the authors hold the necessary rights. It does not license third-party educational source content. Source-derived fields and resource links remain subject to their respective terms and applicable permissions. See [DATA_RIGHTS.md](DATA_RIGHTS.md) for details.

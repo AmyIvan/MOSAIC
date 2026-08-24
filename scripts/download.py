@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Download the full MOSAIC dataset snapshot from Hugging Face."""
+"""Download the public MOSAIC dataset release from Hugging Face."""
 
 from __future__ import annotations
 
@@ -11,12 +11,12 @@ from huggingface_hub import snapshot_download
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="Download the complete MOSAIC dataset from Hugging Face."
+        description="Download the public MOSAIC dataset release from Hugging Face."
     )
     parser.add_argument(
         "--repo-id",
         required=True,
-        help="Dataset repository id, for example: AmyIvan/mosaic-acl2026",
+        help="Dataset repository id, for example: AmyIvan/mosaic-emnlp2026",
     )
     parser.add_argument(
         "--local-dir",

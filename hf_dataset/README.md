@@ -1,6 +1,8 @@
 ---
 pretty_name: MOSAIC
-license: cc-by-nc-sa-4.0
+license: other
+license_name: mosaic-component-specific-terms
+license_link: https://github.com/AmyIvan/MOSAIC/blob/main/DATA_RIGHTS.md
 language:
   - zh
   - en
@@ -22,40 +24,40 @@ tags:
 
 ## Dataset Summary
 
-MOSAIC is a course-centric multimodal dataset released with an ACL 2026 paper. The dataset centers on `mosaic.jsonl`, a JSONL file that stores course-level metadata together with nested video-level summaries, subtitles, captions, and auxiliary references.
+MOSAIC is a course-centric multimodal dataset accompanying a Findings of EMNLP 2026 paper. The dataset centers on `mosaic.jsonl`, a JSONL file that stores course-level metadata together with nested video-level summaries, subtitles, captions, and auxiliary references.
 
-The dataset also includes:
+The public release also includes:
 
 - `data/graph_p_results/`: course-level knowledge graph JSON files keyed by `kg`
-- `data/all.csv`: URL-to-filename mapping for slide references
-- `data/pdfs/shard_xx/`: sharded reference slide PDFs
+- `data/all.csv`: source-resource metadata for video-level slide references
+
+MOSAIC records video-level links to matched slide resources. It does **not** redistribute original videos, full slide decks, rendered slide pages, or slide OCR text, and it does not provide manually annotated utterance-to-slide-page alignment.
 
 ## Supported Tasks
 
-- multimodal educational data understanding
+- topic-guided lecture segmentation and topic alignment
+- explicit non-topical utterance modeling
 - subtitle and caption analysis
-- document-aware summarization
 - course knowledge graph grounding
-- retrieval over linked videos, graphs, and slides
+- video-level slide-resource linking
+- document-aware summarization and educational NLP
 
 ## Languages
 
-The dataset is primarily in Chinese, with a smaller amount of English content in slide titles, references, and course materials.
+The dataset is primarily in Chinese, with a smaller amount of English content in titles, references, and course materials.
 
 ## Dataset Structure
 
 ```text
 .
 ├── README.md
+├── LICENSE
+├── DATA_RIGHTS.md
 └── data/
     ├── mosaic.jsonl
     ├── all.csv
-    ├── graph_p_results/
-    │   ├── BIT-1001604004.json
-    │   └── ...
-    └── pdfs/
-        ├── shard_00/
-        ├── shard_01/
+    └── graph_p_results/
+        ├── BIT-1001604004.json
         └── ...
 ```
 
@@ -88,7 +90,9 @@ Each video entry inside `contents[*].courses[*]` contains:
 The `ref` object includes:
 
 - `cate`: reference category
-- `doc`: list of reference document URLs
+- `doc`: zero or more video-level reference document URLs
+
+The `ref.doc` values are video-level resource links, not utterance-to-page labels.
 
 ### Knowledge graphs: `data/graph_p_results/*.json`
 
@@ -104,20 +108,20 @@ The main graph payload is stored in:
 
 - `result.mocKgNodeDtoList`
 
-### Slide mapping: `data/all.csv`
+### Slide-resource mapping: `data/all.csv`
 
 Columns:
 
 - `doc_url`: document URL referenced in `mosaic.jsonl`
-- `filename`: corresponding PDF filename
+- `filename`: internal source filename retained for metadata consistency
 
-### PDFs: `data/pdfs/shard_xx/`
-
-Reference slide PDFs are sharded into directories of up to 500 files each for more reliable upload and browsing.
+The corresponding source files are not included in the public release. Access to linked resources remains subject to the source platform's terms and applicable permissions.
 
 ## Dataset Creation
 
-MOSAIC is constructed from public courses on iCourse163, a major Chinese MOOC platform. The source data follows a four-level hierarchy of course, chapter, video, and topic. Each course provides course-level metadata such as objectives and prerequisite information; chapters group related videos and associated slide decks; videos include timestamped ASR transcripts, instructor-provided knowledge-point outlines, and summaries; and topics correspond to the predefined knowledge points used for alignment. Because the platform does not provide high-quality alignment between transcripts, topic inventories, and slides, the dataset constructs these links from scratch. MOSAIC is released in two subsets: MOSAIC-G, a fully human-annotated gold benchmark built from 6 diverse courses with utterance-level topic labels and utterance-to-slide alignment, and MOSAIC-S, a large silver subset for the remaining courses produced with DORA, a two-stage pipeline that first refines noisy topic inventories and then performs joint segmentation and topic assignment. For slide linkage in MOSAIC-S, the paper describes an automatic pipeline combining title matching, rule-based filtering, and LLM verification.
+MOSAIC is constructed from publicly accessible courses on iCourse163, a major Chinese MOOC platform. The source data follows a four-level hierarchy of course, chapter, video, and topic. Each course provides course-level metadata; chapters group related videos and supporting materials; videos include timestamped ASR transcripts, instructor-provided knowledge-point outlines, and summaries; and topics correspond to the predefined knowledge points used for alignment.
+
+MOSAIC comprises two subsets. MOSAIC-G is a human-annotated gold benchmark built from six diverse courses with utterance-level topic labels, explicit non-topical labels, and video-level links to matched slide resources. MOSAIC-S is a large silver subset for the remaining courses produced with DORA, a two-stage pipeline that first refines noisy topic inventories and then performs joint segmentation and topic assignment. Its video-to-slide-resource links are produced automatically using title matching, rule-based filtering, and LLM verification. No manual utterance-to-slide-page annotations are included in either subset.
 
 ## Statistics
 
@@ -126,13 +130,14 @@ MOSAIC is constructed from public courses on iCourse163, a major Chinese MOOC pl
 | Courses | 179 |
 | Videos | 14,942 |
 | Knowledge graph JSON files | 167 |
-| PDF files | 10,566 |
-| Slide mapping rows | 10,566 |
-| Raw size | ~12.17 GB (11.34 GiB) |
+| Videos with matched slide resources | 10,385 |
+| Unique matched slide-resource URLs used | 7,976 |
 
-## Licensing Information
+## Release Scope and Licensing
 
-This dataset is released under **CC BY-NC-SA 4.0**.
+The public release focuses on MOSAIC annotations, metadata, resource links, knowledge-graph resources, documentation, and code. Original course videos, full slide decks, rendered slide-page images, and slide OCR text are not redistributed.
+
+The CC BY-NC-SA 4.0 notice applies only to original MOSAIC materials for which the authors hold the necessary rights. It does not license third-party educational source content. Source-derived fields and linked resources remain subject to their respective terms and applicable permissions. See `DATA_RIGHTS.md` for the complete component-specific scope.
 
 ## Citation Information
 
@@ -140,7 +145,7 @@ This dataset is released under **CC BY-NC-SA 4.0**.
 @inproceedings{ai-etal-2026-mosaic,
   title = {MOSAIC: A Large-Scale Multimodal Open-Course Segmentation and Alignment Corpus in Chinese},
   author = {Ai, Yuming and Fan, Shuai and Xu, Hua and Kong, Fang},
-  booktitle = {Proceedings of the 64th Annual Meeting of the Association for Computational Linguistics},
+  booktitle = {Findings of the Association for Computational Linguistics: EMNLP 2026},
   year = {2026}
 }
 ```
