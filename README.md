@@ -1,14 +1,18 @@
-# MOSAIC Dataset for ACL 2026
+# MOSAIC Dataset for EMNLP 2026 Findings
 
 **Paper title:** *MOSAIC: A Large-Scale Multimodal Open-Course Segmentation and Alignment Corpus in Chinese*  
 **Authors:** Yuming Ai, Shuai Fan, Hua Xu, Fang Kong  
 **Paper link:** ACL Anthology: Coming soon
 
-This repository contains the GitHub-side release materials for the **MOSAIC** dataset accompanying an **ACL 2026** paper. The GitHub repository is intended for documentation, utility scripts, and release templates. The full dataset artifacts are hosted on **Hugging Face Datasets** as `AmyIvan/mosaic-acl2026`.
+This repository contains the GitHub-side release materials for the **MOSAIC** dataset accompanying an **EMNLP 2026 Findings** paper. The GitHub repository is intended for documentation, utility scripts, and release templates. The full dataset artifacts are hosted on **Hugging Face Datasets** as `AmyIvan/mosaic-acl2026`.
 
 ## Abstract
 
-Real-world lectures follow a predefined topic inventory (e.g., a syllabus), but instructors often reorder, paraphrase, or skip items, creating mismatches between the outline and the spoken content. Lectures also contain non-topical utterances (openings, transitions and wrap-ups) that should not be assigned to any topic, yet existing corpora rarely model both challenges. We present MOSAIC (Multimodal Open-course Segmentation and Alignment corpus In Chinese), a large-scale Chinese MOOC corpus for topic-guided segmentation and alignment under predefined inventories, with explicit non-topical labels and transcript-slide grounding. MOSAIC includes MOSAIC-G (human-annotated gold benchmark with utterance-level topic and slide-page alignment) and MOSAIC-S (automatically labeled silver data), covering 179 courses and 14,942 videos. To scale annotation, we propose DORA (Dual-stage Outline Refinement and Alignment), a two-stage pipeline that refines noisy inventories and then performs joint segmentation and topic assignment. Experiments show that silver supervision substantially improves the performance of local models and that incorporating slides consistently benefits lecture understanding.
+Real-world lectures follow a predefined topic inventory (e.g., a syllabus), but instructors often reorder, paraphrase, or skip items, creating mismatches between the outline and the spoken content. Lectures also contain non-topical utterances (openings, transitions and wrap-ups) that should not be assigned to any topic, yet existing corpora rarely model both challenges.
+  We present \textbf{MOSAIC} (\textbf{M}ultimodal \textbf{O}pen-course \textbf{S}egmentation and \textbf{A}lignment corpus \textbf{I}n \textbf{C}hinese), a large-scale Chinese MOOC corpus for \emph{topic-guided segmentation and alignment} under predefined inventories, with explicit \emph{non-topical} labels and matched slide resources. MOSAIC includes \textbf{MOSAIC-G} (human-annotated gold benchmark with utterance-level topic alignment and matched slide decks) and \textbf{MOSAIC-S} (automatically labeled silver data), collectively covering 179 courses and 14{,}942 videos.
+  To scale annotation, we propose \textbf{DORA} (\textbf{D}ual-stage \textbf{O}utline \textbf{R}efinement and \textbf{A}lignment), a two-stage pipeline that refines noisy inventories and then performs joint segmentation and topic assignment.
+  Experiments show that silver supervision substantially improves the performance of local models and that incorporating slides consistently benefits knowledge-point extraction, a lecture-comprehension proxy.
+
 
 ## Overview
 
