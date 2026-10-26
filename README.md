@@ -2,7 +2,7 @@
 
 **Paper title:** *MOSAIC: A Large-Scale Multimodal Open-Course Segmentation and Alignment Corpus in Chinese*  
 **Authors:** Yuming Ai, Shuai Fan, Hua Xu, Fang Kong  
-**Paper link:** ACL Anthology: Coming soon
+**Paper link:** [ACL Anthology](https://aclanthology.org/2026.findings-emnlp.246/) | [PDF](https://aclanthology.org/2026.findings-emnlp.246.pdf) | [BibTeX](https://aclanthology.org/2026.findings-emnlp.246.bib)
 
 This repository contains the GitHub-side release materials for the **MOSAIC** dataset accompanying a **Findings of EMNLP 2026** paper. The GitHub repository provides documentation, utility scripts, and release tooling. The public dataset release is hosted on **Hugging Face Datasets** as `AmyIvan/mosaic-emnlp2026`.
 
@@ -263,14 +263,29 @@ python scripts/load_dataset.py --root .
 python scripts/stats.py --root .
 ```
 
-## Citation
+## Cite this work
+
+If you use MOSAIC in your research, please cite our paper using the official [ACL Anthology BibTeX](https://aclanthology.org/2026.findings-emnlp.246.bib):
 
 ```bibtex
 @inproceedings{ai-etal-2026-mosaic,
-  title = {MOSAIC: A Large-Scale Multimodal Open-Course Segmentation and Alignment Corpus in Chinese},
-  author = {Ai, Yuming and Fan, Shuai and Xu, Hua and Kong, Fang},
-  booktitle = {Findings of the Association for Computational Linguistics: EMNLP 2026},
-  year = {2026}
+    title = "{MOSAIC}: A Large-Scale Multimodal Open-Course Segmentation and Alignment Corpus in {C}hinese",
+    author = "Ai, Yuming  and
+      Fan, Shuai  and
+      Xu, Hua  and
+      Kong, Fang",
+    editor = "Lee, Hung-Yi  and
+      Dev, Sunipa  and
+      Li, Jessy  and
+      Elliott, Desmond",
+    booktitle = "Findings of the {A}ssociation for {C}omputational {L}inguistics: {EMNLP} 2026",
+    month = oct,
+    year = "2026",
+    address = "Budapest, Hungary",
+    publisher = "Association for Computational Linguistics",
+    url = "https://aclanthology.org/2026.findings-emnlp.246/",
+    pages = "5176--5195",
+    ISBN = "979-8-89176-462-0"
 }
 ```
 
